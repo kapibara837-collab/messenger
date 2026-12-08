@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мессенджер</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Экран входа -->
+<div id="auth" class="auth hidden">
+  <div class="auth-box">
+    <h1>Мессенджер</h1>
+    <input id="authUser" placeholder="Логин" autocomplete="username">
+    <input id="authPass" type="password" placeholder="Пароль" autocomplete="current-password">
+    <div class="row">
+      <button id="btnLogin" class="primary">Войти</button>
+      <button id="btnReg">Регистрация</button>
+    </div>
+    <div id="authErr" class="err"></div>
+  </div>
+</div>
+
+<!-- Основной интерфейс -->
+<div id="app" class="app hidden">
+  <!-- Слева: контакты -->
+  <aside class="sidebar">
+    <div class="me">
+      <div class="avatar"></div>
+      <div class="me-name" id="meName">—</div>
+    </div>
+    <div id="contacts" class="contacts"></div>
+    <div class="sidebar-bottom">
+      <button id="btnSettings" class="icon-btn" title="Настройки">⚙</button>
+    </div>
+  </aside>
+
+  <!-- Справа: чат -->
+  <main class="chat">
+    <header class="chat-header">
+      <div class="avatar"></div>
+      <div>
+        <div id="chatName" class="chat-name">Выберите контакт</div>
+        <div id="chatStatus" class="chat-status"></div>
+      </div>
+      <div class="chat-actions">
+        <button id="btnCall" class="icon-btn" title="Аудиозвонок">📞</button>
+        <button id="btnScreen" class="icon-btn" title="Демонстрация экрана">🖥</button>
+      </div>
+    </header>
+
+    <div id="messages" class="messages"></div>
+    <button id="btnDown" class="btn-down hidden" title="Вниз">↓</button>
+
+    <div id="replyBar" class="reply-bar hidden">
+      <div class="reply-text" id="replyText"></div>
+      <button id="replyCancel" class="icon-btn">×</button>
+    </div>
+
+    <footer class="composer">
+      <input type="file" id="fileInput" hidden accept="image/*,video/*">
+      <button id="btnAttach" class="icon-btn" title="Прикрепить">📎</button>
+      <textarea id="input" placeholder="Сообщение…" rows="1"></textarea>
+      <button id="btnSend" class="primary send-btn" title="Отправить">➤</button>
+    </footer>
+  </main>
+</div>
+
+<!-- Настройки -->
+<div id="settings" class="modal hidden">
+  <div class="modal-box">
+    <h2>Настройки</h2>
+    <label class="row"><span>Тёмная тема</span>
+      <input type="checkbox" id="themeToggle">
+    </label>
+    <hr>
+    <label>Сменить пароль</label>
+    <input id="oldPw" type="password" placeholder="Старый пароль">
+    <input id="newPw" type="password" placeholder="Новый пароль">
+    <button id="btnChangePw" class="primary">Сменить</button>
+    <div id="pwMsg" class="err"></div>
+    <hr>
+    <button id="btnLogout" class="danger">Выйти из аккаунта</button>
+    <button id="btnCloseSettings">Закрыть</button>
+  </div>
+</div>
+
+<!-- Окно звонка -->
+<div id="call" class="call hidden">
+  <header class="call-header">
+    <div>
+      <div class="call-title">Звонок</div>
+      <div class="call-timer" id="callTimer">00:00</div>
+    </div>
+    <div class="call-header-actions">
+      <button id="btnAddToCall" class="icon-btn" title="Добавить участника">👤+</button>
+      <button id="btnMinCall" class="icon-btn" title="Свернуть">—</button>
+    </div>
+  </header>
+  <div class="call-videos" id="callVideos"></div>
+  <div class="call-participants" id="callParticipants"></div>
+  <div class="call-controls">
+    <button id="btnMic" class="round-btn">🎤</button>
+    <button id="btnSpeaker" class="round-btn">🔊</button>
+    <button id="btnShareScreen" class="round-btn">🖥</button>
+    <button id="btnHangup" class="round-btn danger">✖</button>
+  </div>
+</div>
+<div id="callMin" class="call-min hidden">
+  <span id="callMinTimer">00:00</span>
+  <button id="btnRestoreCall" class="primary">Вернуться в звонок</button>
+</div>
+
+<!-- Диалог добавления в звонок -->
+<div id="addCallModal" class="modal hidden">
+  <div class="modal-box">
+    <h2>Добавить в звонок</h2>
+    <div id="addCallList"></div>
+    <button id="btnCloseAddCall">Закрыть</button>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
